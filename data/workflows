@@ -1,0 +1,13 @@
+{
+  "workflows": [
+    {
+      "version": "0.1.0",
+      "id": "wf_1780129162074",
+      "name": "Untitled workflow",
+      "nodes": [],
+      "edges": [],
+      "createdAt": "2026-05-30T08:19:22.0829938Z",
+      "updatedAt": "2026-05-30T08:19:22.0829938Z"
+    }
+  ]
+}

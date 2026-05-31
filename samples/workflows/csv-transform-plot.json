@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0",
+  "id": "wf_sample_csv_plot",
+  "name": "CSV → Transform → Plot",
+  "nodes": [
+    {
+      "id": "node_reader",
+      "type": "csv_reader",
+      "label": "CSV Reader",
+      "inputs": [],
+      "outputs": [
+        {
+          "id": "out",
+          "name": "data"
+        }
+      ],
+      "params": {
+        "path": "input.csv"
+      },
+      "position": {
+        "x": 80,
+        "y": 120
+      },
+      "status": "idle"
+    },
+    {
+      "id": "node_transform",
+      "type": "transform",
+      "label": "Transform",
+      "inputs": [
+        {
+          "id": "in",
+          "name": "input"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "name": "clean"
+        }
+      ],
+      "params": {
+        "operation": "normalize"
+      },
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "status": "idle"
+    },
+    {
+      "id": "node_plot",
+      "type": "plot",
+      "label": "Plot",
+      "inputs": [
+        {
+          "id": "in",
+          "name": "input"
+        }
+      ],
+      "outputs": [],
+      "params": {
+        "chart": "scatter"
+      },
+      "position": {
+        "x": 640,
+        "y": 120
+      },
+      "status": "idle"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "sourceNode": "node_reader",
+      "sourcePort": "out",
+      "targetNode": "node_transform",
+      "targetPort": "in"
+    },
+    {
+      "id": "edge_2",
+      "sourceNode": "node_transform",
+      "sourcePort": "out",
+      "targetNode": "node_plot",
+      "targetPort": "in"
+    }
+  ],
+  "metadata": {
+    "description": "Starter workflow for MVP demos"
+  }
+}
